@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOL Patient Care Recruitment | Spectrum Of Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal:    #2BBCBC;
+    --teal-dk: #22a0a0;
+    --blue:    #2670C4;
+    --orange:  #E8571E;
+    --navy:    #0B2A45;
+    --navy-lt: #0e3358;
+    --text:    #2d3436;
+    --muted:   #6c757d;
+    --bg:      #f8f9fa;
+    --border:  #e9ecef;
+    --white:   #ffffff;
+  }
+  body {
+    font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  /* ── Navigation ── */
+  .nav {
+    background: var(--navy);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 2rem;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+  .nav-inner {
+    max-width: 1140px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    display: flex; align-items: baseline; gap: 1px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 700; font-size: 1.6rem; letter-spacing: 0.04em;
+  }
+  .nav-logo-mark .s { color: var(--blue); }
+  .nav-logo-mark .o { color: var(--teal); }
+  .nav-logo-mark .l { color: var(--orange); }
+  .nav-logo-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem; font-weight: 300; letter-spacing: 0.18em;
+    text-transform: uppercase; color: rgba(255,255,255,0.55);
+    line-height: 1.2;
+  }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .nav-tagline {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); font-weight: 300;
+  }
+  .lang-toggle {
+    display: flex; gap: 2px;
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; overflow: hidden;
+  }
+  .lang-btn {
+    padding: 5px 13px; border: none; background: transparent; cursor: pointer;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.55); transition: 0.15s;
+    font-family: 'Josefin Sans', sans-serif;
+  }
+  .lang-btn.active { background: var(--teal); color: #fff; }
+  .lang-btn:hover:not(.active) { color: #fff; }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--orange) 100%);
+    color: #fff; padding: 6rem 2rem 5rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-eyebrow {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7); margin-bottom: 1rem; font-weight: 400;
+  }
+  .hero h1 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 1rem;
+    font-weight: 700; letter-spacing: 0.02em;
+  }
+  .hero p { font-size: 1.1rem; opacity: 0.88; max-width: 660px; margin: 0 auto; line-height: 1.7; }
+  .hero-tagline {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.55); margin-top: 2.5rem; font-weight: 300;
+  }
+  .hero .cta {
+    display: inline-block; margin-top: 2rem;
+    padding: 14px 44px; background: #fff; color: var(--blue);
+    border-radius: 4px; font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Josefin Sans', sans-serif; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .hero .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+
+  /* ── Sections ── */
+  .section { max-width: 1140px; margin: 0 auto; padding: 4.5rem 2rem; }
+  .section-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.7rem; margin-bottom: 0.4rem; color: var(--navy);
+    letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700;
+  }
+  .section-title-accent { display: block; width: 40px; height: 3px; background: var(--teal); margin-bottom: 0.75rem; border-radius: 2px; }
+  .section-subtitle { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
+
+  /* ── Job Highlights ── */
+  .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .highlight-card {
+    background: var(--white); border-radius: 8px; padding: 2rem;
+    border: 1px solid var(--border); text-align: center;
+    transition: box-shadow 0.2s, transform 0.2s;
+    border-top: 3px solid var(--teal);
+  }
+  .highlight-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.09); transform: translateY(-3px); }
+  .highlight-icon { font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .highlight-card h3 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1rem; margin-bottom: 0.5rem; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--navy);
+  }
+  .highlight-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── Assessment Form ── */
+  .form-container {
+    background: var(--white); border-radius: 10px; padding: 2.5rem;
+    border: 1px solid var(--border); box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+  }
+  .form-step { display: none; }
+  .form-step.active { display: block; }
+  .form-step h3 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.1rem; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--navy); margin-bottom: 1.5rem;
+  }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label { display: block; font-weight: 500; margin-bottom: 0.4rem; font-size: 0.93rem; color: var(--navy); }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 11px 15px;
+    border: 1px solid #d0d7de; border-radius: 6px;
+    font-size: 0.97rem; font-family: inherit; transition: border-color 0.2s;
+    background: #fafbfc;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(43,188,188,0.15);
+    background: #fff;
+  }
+  .radio-group { display: flex; flex-direction: column; gap: 8px; }
+  .radio-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+    border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: 0.15s;
+  }
+  .radio-item:hover { background: #f0fafa; border-color: var(--teal); }
+  .radio-item.selected { border-color: var(--teal); background: #edfafa; }
+  .radio-item input[type="radio"] { width: auto; accent-color: var(--teal); }
+
+  .step-indicator { display: flex; gap: 8px; margin-bottom: 2rem; flex-wrap: wrap; align-items: center; }
+  .step-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--border); color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem; transition: 0.2s;
+    font-family: 'Josefin Sans', sans-serif;
+  }
+  .step-dot.done { background: var(--teal); color: #fff; }
+  .step-dot.current { background: var(--white); color: var(--teal); border: 2px solid var(--teal); }
+
+  .btn {
+    padding: 11px 28px; border: none; border-radius: 4px;
+    font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: 0.15s;
+    font-family: 'Josefin Sans', sans-serif; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-dk); }
+  .btn-outline { background: var(--white); color: var(--teal); border: 1.5px solid var(--teal); }
+  .btn-outline:hover { background: #f0fafa; }
+  .btn-row { display: flex; gap: 1rem; margin-top: 2rem; }
+
+  /* ── Results ── */
+  .results { display: none; margin-top: 2rem; }
+  .results.show { display: block; }
+  .score-bar {
+    height: 10px; border-radius: 5px; background: var(--border);
+    margin: 0.5rem 0 1rem; overflow: hidden;
+  }
+  .score-fill { height: 100%; border-radius: 5px; transition: width 0.6s ease; }
+  .score-pass { background: #198754; }
+  .score-fail { background: #dc3545; }
+  .result-card {
+    background: var(--white); border-radius: 8px; padding: 2rem; text-align: center;
+    border: 2px solid var(--border); margin-bottom: 1rem;
+  }
+  .result-card.pass { border-color: #198754; }
+  .result-card.fail { border-color: #dc3545; }
+  .result-icon { font-size: 4rem; }
+  .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; }
+
+  /* ── Footer ── */
+  .footer { background: var(--navy); color: rgba(255,255,255,0.65); font-size: 0.88rem; }
+  .footer-top {
+    max-width: 1140px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+    padding: 3.5rem 2rem 2.5rem;
+  }
+  .footer-brand .footer-logo-mark {
+    display: flex; align-items: baseline; gap: 1px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 700; font-size: 1.5rem; letter-spacing: 0.04em;
+    margin-bottom: 0.25rem;
+  }
+  .footer-brand .footer-logo-mark .s { color: var(--blue); }
+  .footer-brand .footer-logo-mark .o { color: var(--teal); }
+  .footer-brand .footer-logo-mark .l { color: var(--orange); }
+  .footer-brand .footer-sub {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-bottom: 1rem; font-family: 'DM Sans', sans-serif;
+  }
+  .footer-brand p { line-height: 1.7; font-size: 0.85rem; }
+  .footer-tagline {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--teal); margin-top: 0.75rem; font-weight: 400;
+  }
+  .footer-col h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.9); margin-bottom: 1rem; font-weight: 700;
+  }
+  .footer-col p, .footer-col address { font-style: normal; line-height: 1.8; }
+  .footer-col a { color: rgba(255,255,255,0.55); text-decoration: none; display: block; margin-bottom: 0.25rem; }
+  .footer-col a:hover { color: var(--teal); }
+  .footer-social { display: flex; gap: 10px; margin-top: 1rem; }
+  .footer-social a {
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6);
+    text-decoration: none; font-size: 0.85rem; transition: 0.15s;
+  }
+  .footer-social a:hover { background: var(--teal); color: #fff; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    text-align: center; padding: 1.25rem 2rem;
+    font-size: 0.8rem; color: rgba(255,255,255,0.3);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .section { padding: 2.5rem 1rem; }
+    .form-container { padding: 1.5rem; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 1.5rem 2rem; }
+    .nav-tagline { display: none; }
+  }
+
+  .bilingual-block { margin-bottom: 1rem; }
+  .bilingual-block .en { font-size: 1rem; }
+  .bilingual-block .ms { font-size: 0.9rem; color: var(--muted); font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div>
+        <div class="nav-logo-mark"><span class="s">S</span><span class="o">O</span><span class="l">L</span></div>
+        <div class="nav-logo-sub">Spectrum Of Life</div>
+      </div>
+    </a>
+    <div class="nav-right">
+      <span class="nav-tagline">Better Ways to Live Better</span>
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('ms')">BM</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="hero">
+  <p class="hero-eyebrow" data-en="SOL Healthcare Centre Sdn Bhd — Careers" data-ms="SOL Healthcare Centre Sdn Bhd — Kerjaya">SOL Healthcare Centre Sdn Bhd — Careers</p>
+  <h1 data-en="Join Our Patient Care Team" data-ms="Sertai Pasukan Penjagaan Pesakit Kami">Join Our Patient Care Team</h1>
+  <p data-en="We are looking for compassionate, tech-savvy individuals to provide exceptional care to our patients. Apply now and take the first step toward a meaningful career in healthcare."
+     data-ms="Kami mencari individu yang penyayang dan celik teknologi untuk memberikan penjagaan terbaik kepada pesakit kami. Mohon sekarang dan ambil langkah pertama ke arah kerjaya bermakna dalam penjagaan kesihatan.">
+    We are looking for compassionate, tech-savvy individuals to provide exceptional care to our patients. Apply now and take the first step toward a meaningful career in healthcare.
+  </p>
+  <div><a href="#apply" class="cta" data-en="Apply Now" data-ms="Mohon Sekarang">Apply Now</a></div>
+  <p class="hero-tagline">Better Ways to Live Better</p>
+</header>
+
+<!-- Job Highlights -->
+<section class="section" id="about">
+  <span class="section-title-accent"></span>
+  <h2 class="section-title" data-en="What We're Looking For" data-ms="Apa Yang Kami Cari">What We're Looking For</h2>
+  <p class="section-subtitle" data-en="Key competencies for our patient care roles" data-ms="Kompetensi utama untuk peranan penjagaan pesakit kami">Key competencies for our patient care roles</p>
+  <div class="highlights">
+    <div class="highlight-card">
+      <div class="highlight-icon">💙</div>
+      <h3 data-en="Compassionate & Caring" data-ms="Penyayang & Prihatin">Compassionate & Caring</h3>
+      <p data-en="Genuine empathy and a heart for serving patients with dignity and respect."
+         data-ms="Empati yang tulen dan hati untuk melayani pesakit dengan maruah dan hormat.">
+        Genuine empathy and a heart for serving patients with dignity and respect.
+      </p>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">🗣️</div>
+      <h3 data-en="Fluent English & Malay" data-ms="Fasih Bahasa Inggeris & Melayu">Fluent English & Malay</h3>
+      <p data-en="Strong written and spoken communication in both languages to serve our diverse community."
+         data-ms="Komunikasi lisan dan bertulis yang baik dalam kedua-dua bahasa untuk melayani komuniti kami yang pelbagai.">
+        Strong written and spoken communication in both languages to serve our diverse community.
+      </p>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">💻</div>
+      <h3 data-en="System-Savvy" data-ms="Celik Sistem">System-Savvy</h3>
+      <p data-en="Comfortable with appointment booking systems, billing platforms, and basic office tools."
+         data-ms="Selesa dengan sistem tempahan janji temu, platform pengebilan, dan alatan pejabat asas.">
+        Comfortable with appointment booking systems, billing platforms, and basic office tools.
+      </p>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">📊</div>
+      <h3 data-en="Basic Excel & Word" data-ms="Asas Excel & Word">Basic Excel & Word</h3>
+      <p data-en="Able to create simple spreadsheets, documents, and reports for daily operations."
+         data-ms="Boleh membuat hamparan ringkas, dokumen, dan laporan untuk operasi harian.">
+        Able to create simple spreadsheets, documents, and reports for daily operations.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Assessment Form -->
+<section class="section" id="apply">
+  <span class="section-title-accent"></span>
+  <h2 class="section-title" data-en="Candidate Assessment" data-ms="Penilaian Calon">Candidate Assessment</h2>
+  <p class="section-subtitle" data-en="Complete the assessment below to evaluate your fit for the role."
+     data-ms="Lengkapkan penilaian di bawah untuk menilai kesesuaian anda untuk peranan ini.">
+    Complete the assessment below to evaluate your fit for the role.
+  </p>
+
+  <div class="form-container">
+    <div class="step-indicator">
+      <div class="step-dot current" id="dot1">1</div>
+      <div class="step-dot" id="dot2">2</div>
+      <div class="step-dot" id="dot3">3</div>
+      <div class="step-dot" id="dot4">4</div>
+    </div>
+
+    <!-- Step 1: Personal Info -->
+    <div class="form-step active" id="step1">
+      <h3 data-en="Personal Information" data-ms="Maklumat Peribadi">Personal Information</h3>
+      <div class="form-group">
+        <label data-en="Full Name" data-ms="Nama Penuh">Full Name</label>
+        <input type="text" id="fullName" required>
+      </div>
+      <div class="form-group">
+        <label data-en="Email Address" data-ms="Alamat Emel">Email Address</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="form-group">
+        <label data-en="Phone Number" data-ms="Nombor Telefon">Phone Number</label>
+        <input type="tel" id="phone" required>
+      </div>
+      <div class="form-group">
+        <label data-en="Years of Experience in Healthcare / Customer Service" data-ms="Tahun Pengalaman dalam Penjagaan Kesihatan / Perkhidmatan Pelanggan">Years of Experience in Healthcare / Customer Service</label>
+        <select id="experience">
+          <option value="" data-en="-- Select --" data-ms="-- Pilih --">-- Select --</option>
+          <option value="0" data-en="No experience" data-ms="Tiada pengalaman">No experience</option>
+          <option value="1-2" data-en="1-2 years" data-ms="1-2 tahun">1-2 years</option>
+          <option value="3-5" data-en="3-5 years" data-ms="3-5 tahun">3-5 years</option>
+          <option value="5+" data-en="5+ years" data-ms="5+ tahun">5+ years</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <div></div>
+        <button class="btn btn-primary" onclick="nextStep(2)" data-en="Next" data-ms="Seterusnya">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Language & Compassion Assessment -->
+    <div class="form-step" id="step2">
+      <h3 data-en="Language & Compassion Assessment" data-ms="Penilaian Bahasa & Nilai Penyayang">Language & Compassion Assessment</h3>
+
+      <div class="form-group">
+        <label data-en="How would you rate your English proficiency?" data-ms="Bagaimana anda menilai penguasaan Bahasa Inggeris anda?">How would you rate your English proficiency?</label>
+        <div class="radio-group" id="engRating"></div>
+      </div>
+      <div class="form-group">
+        <label data-en="Bagaimana anda menilai penguasaan Bahasa Melayu anda? / How would you rate your Malay proficiency?" data-ms="Bagaimana anda menilai penguasaan Bahasa Melayu anda?">Bagaimana anda menilai penguasaan Bahasa Melayu anda? / How would you rate your Malay proficiency?</label>
+        <div class="radio-group" id="msRating"></div>
+      </div>
+
+      <div class="form-group">
+        <label data-en="Scenario 1: A patient is visibly upset and refusing treatment. What do you do?"
+               data-ms="Senario 1: Seorang pesakit kelihatan kecewa dan enggan menerima rawatan. Apa yang anda lakukan?">Scenario 1: A patient is visibly upset and refusing treatment. What do you do?</label>
+        <div class="radio-group" id="scenario1"></div>
+      </div>
+      <div class="form-group">
+        <label data-en="Scenario 2: An elderly patient is confused about their medication instructions. How do you handle it?"
+               data-ms="Senario 2: Seorang pesakit warga emas keliru tentang arahan ubat mereka. Bagaimana anda mengendalikannya?">Scenario 2: An elderly patient is confused about their medication instructions. How do you handle it?</label>
+        <div class="radio-group" id="scenario2"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="prevStep(1)" data-en="Back" data-ms="Kembali">Back</button>
+        <button class="btn btn-primary" onclick="nextStep(3)" data-en="Next" data-ms="Seterusnya">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 3: System & Tech Skills -->
+    <div class="form-step" id="step3">
+      <h3 data-en="System & Technology Skills" data-ms="Kemahiran Sistem & Teknologi">System & Technology Skills</h3>
+
+      <div class="form-group">
+        <label data-en="How comfortable are you using an appointment booking system (e.g., clinic management software)?"
+               data-ms="Sejauh mana anda selesa menggunakan sistem tempahan janji temu (cth., perisian pengurusan klinik)?">How comfortable are you using an appointment booking system (e.g., clinic management software)?</label>
+        <div class="radio-group" id="bookingSys"></div>
+      </div>
+      <div class="form-group">
+        <label data-en="How comfortable are you handling billing and invoicing systems?"
+               data-ms="Sejauh mana anda selesa mengendalikan sistem pengebilan dan invois?">How comfortable are you handling billing and invoicing systems?</label>
+        <div class="radio-group" id="billingSys"></div>
+      </div>
+      <div class="form-group">
+        <label data-en="What is your proficiency level with Microsoft Excel?"
+               data-ms="Apakah tahap kemahiran anda dengan Microsoft Excel?">What is your proficiency level with Microsoft Excel?</label>
+        <div class="radio-group" id="excelSkill"></div>
+      </div>
+      <div class="form-group">
+        <label data-en="What is your proficiency level with Microsoft Word?"
+               data-ms="Apakah tahap kemahiran anda dengan Microsoft Word?">What is your proficiency level with Microsoft Word?</label>
+        <div class="radio-group" id="wordSkill"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="prevStep(2)" data-en="Back" data-ms="Kembali">Back</button>
+        <button class="btn btn-primary" onclick="nextStep(4)" data-en="Next" data-ms="Seterusnya">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Additional Info & Submit -->
+    <div class="form-step" id="step4">
+      <h3 data-en="Additional Information" data-ms="Maklumat Tambahan">Additional Information</h3>
+
+      <div class="form-group">
+        <label data-en="Why do you want to work in patient care?"
+               data-ms="Mengapa anda ingin bekerja dalam penjagaan pesakit?">Why do you want to work in patient care?</label>
+        <textarea id="motivation" rows="4" required></textarea>
+      </div>
+      <div class="form-group">
+        <label data-en="Do you have any relevant certifications? (e.g., First Aid, Nursing Assistant)"
+               data-ms="Adakah anda mempunyai sebarang sijil yang berkaitan? (cth., Pertolongan Cemas, Pembantu Jururawat)">Do you have any relevant certifications? (e.g., First Aid, Nursing Assistant)</label>
+        <textarea id="certifications" rows="2"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="prevStep(3)" data-en="Back" data-ms="Kembali">Back</button>
+        <button class="btn btn-primary" onclick="submitAssessment()" data-en="Submit Assessment" data-ms="Hantar Penilaian">Submit Assessment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="results" id="results"></div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo-mark"><span class="s">S</span><span class="o">O</span><span class="l">L</span></div>
+      <div class="footer-sub">Spectrum Of Life</div>
+      <p>Equipped with integrated competencies, SOL combines modern technology and holistic healthcare concepts — healing and educating people towards the right path of restoration and wellness.</p>
+      <p class="footer-tagline">Better Ways to Live Better</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <address>
+        <p>6th Floor, Lot 442<br>Wisma Hrih Lotus<br>Jalan Pahang, Setapak<br>53000 Kuala Lumpur</p>
+      </address>
+      <a href="mailto:info@sol.com.my" style="margin-top:0.75rem;">info@sol.com.my</a>
+      <a href="https://www.sol.com.my">www.sol.com.my</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <p>Connect with us on social media for the latest updates.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com" aria-label="Facebook" title="Facebook">f</a>
+        <a href="https://www.youtube.com" aria-label="YouTube" title="YouTube">▶</a>
+        <a href="https://www.instagram.com" aria-label="Instagram" title="Instagram">◎</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p data-en="&copy; 2026 SOL Healthcare Centre Sdn Bhd (SOL – Spectrum Of Life). All rights reserved."
+       data-ms="&copy; 2026 SOL Healthcare Centre Sdn Bhd (SOL – Spectrum Of Life). Hak cipta terpelihara.">
+      &copy; 2026 SOL Healthcare Centre Sdn Bhd (SOL – Spectrum Of Life). All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<script>
+/* ── Language Toggle ── */
+let currentLang = 'en';
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach((b,i) => b.classList.toggle('active', (i===0 && lang==='en')||(i===1 && lang==='ms')));
+  document.querySelectorAll('[data-en][data-ms]').forEach(el => {
+    if (el.tagName === 'OPTION') {
+      const val = el.getAttribute(`data-${lang}`);
+      if (val) el.textContent = val;
+    } else {
+      el.textContent = el.getAttribute(`data-${lang}`);
+    }
+  });
+}
+
+/* ── Build radio groups ── */
+const radioDefs = {
+  engRating: {
+    name: 'engRating',
+    options: [
+      {val:'5', en:'Fluent / Native-like', ms:'Fasih / Seperti penutur asli', score:5},
+      {val:'4', en:'Advanced - comfortable in most conversations', ms:'Lanjutan - selesa dalam kebanyakan perbualan', score:4},
+      {val:'3', en:'Intermediate - can communicate effectively', ms:'Sederhana - boleh berkomunikasi dengan berkesan', score:3},
+      {val:'2', en:'Basic - limited conversation ability', ms:'Asas - keupayaan perbualan terhad', score:2},
+      {val:'1', en:'Beginner - minimal communication', ms:'Permulaan - komunikasi minimum', score:1}
+    ]
+  },
+  msRating: {
+    name: 'msRating',
+    options: [
+      {val:'5', en:'Fasih / Seperti penutur asli (Native-like)', ms:'Fasih / Seperti penutur asli', score:5},
+      {val:'4', en:'Lanjutan - selesa dalam kebanyakan perbualan (Advanced)', ms:'Lanjutan - selesa dalam kebanyakan perbualan', score:4},
+      {val:'3', en:'Sederhana - boleh berkomunikasi dengan berkesan (Intermediate)', ms:'Sederhana - boleh berkomunikasi dengan berkesan', score:3},
+      {val:'2', en:'Asas - keupayaan perbualan terhad (Basic)', ms:'Asas - keupayaan perbualan terhad', score:2},
+      {val:'1', en:'Permulaan - komunikasi minimum (Beginner)', ms:'Permulaan - komunikasi minimum', score:1}
+    ]
+  },
+  scenario1: {
+    name: 'scenario1',
+    options: [
+      {val:'A', en:'Listen empathetically, acknowledge their feelings, and gently explore their concerns before explaining the treatment benefits.', ms:'Dengar dengan empati, akui perasaan mereka, dan teroka kebimbangan mereka dengan lembut sebelum menjelaskan manfaat rawatan.', score:5},
+      {val:'B', en:'Explain the treatment benefits calmly and ask if they have any questions.', ms:'Jelaskan manfaat rawatan dengan tenang dan tanya jika mereka mempunyai sebarang soalan.', score:3},
+      {val:'C', en:'Call the doctor to handle the situation.', ms:'Panggil doktor untuk mengendalikan situasi tersebut.', score:2},
+      {val:'D', en:'Respect their decision and leave them alone.', ms:'Hormati keputusan mereka dan biarkan mereka bersendirian.', score:1}
+    ]
+  },
+  scenario2: {
+    name: 'scenario2',
+    options: [
+      {val:'A', en:'Sit with them, use simple language to explain the instructions, write them down clearly, and verify understanding by asking them to repeat back.', ms:'Duduk bersama mereka, gunakan bahasa yang mudah untuk menjelaskan arahan, tulis dengan jelas, dan sahkan pemahaman dengan meminta mereka mengulangi semula.', score:5},
+      {val:'B', en:'Explain the instructions clearly and provide a written note.', ms:'Jelaskan arahan dengan jelas dan berikan nota bertulis.', score:3},
+      {val:'C', en:'Tell them to read the label carefully.', ms:'Suruh mereka membaca label dengan teliti.', score:2},
+      {val:'D', en:'Ask a family member to explain it to them later.', ms:'Minta ahli keluarga untuk menjelaskan kepada mereka kemudian.', score:1}
+    ]
+  },
+  bookingSys: {
+    name: 'bookingSys',
+    options: [
+      {val:'5', en:'Very comfortable - I have used similar systems before', ms:'Sangat selesa - Saya pernah menggunakan sistem serupa', score:5},
+      {val:'4', en:'Comfortable - I can learn quickly with minimal training', ms:'Selesa - Saya boleh belajar dengan cepat dengan latihan minimum', score:4},
+      {val:'3', en:'Moderate - I would need some training', ms:'Sederhana - Saya memerlukan sedikit latihan', score:3},
+      {val:'2', en:'Limited - I have basic computer skills only', ms:'Terhad - Saya hanya mempunyai kemahiran komputer asas', score:2},
+      {val:'1', en:'Not comfortable - I struggle with new software', ms:'Tidak selesa - Saya sukar dengan perisian baru', score:1}
+    ]
+  },
+  billingSys: {
+    name: 'billingSys',
+    options: [
+      {val:'5', en:'Very comfortable - I have experience with billing/invoicing systems', ms:'Sangat selesa - Saya berpengalaman dengan sistem pengebilan/invois', score:5},
+      {val:'4', en:'Comfortable - I understand billing concepts well', ms:'Selesa - Saya memahami konsep pengebilan dengan baik', score:4},
+      {val:'3', en:'Moderate - I would need some training', ms:'Sederhana - Saya memerlukan sedikit latihan', score:3},
+      {val:'2', en:'Limited - I have used basic payment systems only', ms:'Terhad - Saya hanya menggunakan sistem pembayaran asas', score:2},
+      {val:'1', en:'Not comfortable - I have no billing experience', ms:'Tidak selesa - Saya tiada pengalaman pengebilan', score:1}
+    ]
+  },
+  excelSkill: {
+    name: 'excelSkill',
+    options: [
+      {val:'5', en:'Advanced - formulas, pivot tables, charts', ms:'Lanjutan - formula, jadual pangsi, carta', score:5},
+      {val:'4', en:'Intermediate - formulas, sorting, filtering', ms:'Sederhana - formula, pengisihan, penapisan', score:4},
+      {val:'3', en:'Basic - data entry, simple formatting', ms:'Asas - kemasukan data, pemformatan ringkas', score:3},
+      {val:'2', en:'Beginner - can open and read spreadsheets', ms:'Permulaan - boleh buka dan baca hamparan', score:2},
+      {val:'1', en:'No experience with Excel', ms:'Tiada pengalaman dengan Excel', score:1}
+    ]
+  },
+  wordSkill: {
+    name: 'wordSkill',
+    options: [
+      {val:'5', en:'Advanced - mail merge, templates, formatting', ms:'Lanjutan - gabungan mel, templat, pemformatan', score:5},
+      {val:'4', en:'Intermediate - tables, headers, formatting', ms:'Sederhana - jadual, pengepala, pemformatan', score:4},
+      {val:'3', en:'Basic - typing, simple formatting, printing', ms:'Asas - menaip, pemformatan ringkas, mencetak', score:3},
+      {val:'2', en:'Beginner - can open and type in documents', ms:'Permulaan - boleh buka dan taip dalam dokumen', score:2},
+      {val:'1', en:'No experience with Word', ms:'Tiada pengalaman dengan Word', score:1}
+    ]
+  }
+};
+
+function buildRadios() {
+  Object.entries(radioDefs).forEach(([containerId, def]) => {
+    const container = document.getElementById(containerId);
+    container.innerHTML = def.options.map((opt, i) => `
+      <label class="radio-item" onclick="selectRadio(this)">
+        <input type="radio" name="${def.name}" value="${opt.val}" data-score="${opt.score}">
+        <span data-en="${opt.en}" data-ms="${opt.ms}">${opt.en}</span>
+      </label>
+    `).join('');
+  });
+}
+
+function selectRadio(item) {
+  item.parentElement.querySelectorAll('.radio-item').forEach(el => el.classList.remove('selected'));
+  item.classList.add('selected');
+  item.querySelector('input').checked = true;
+}
+
+/* ── Step Navigation ── */
+let currentStep = 1;
+
+function showStep(n) {
+  document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  document.querySelectorAll('.step-dot').forEach(d => d.classList.remove('current','done'));
+  for (let i=1; i<=4; i++) {
+    const dot = document.getElementById('dot'+i);
+    if (i < n) dot.classList.add('done');
+    if (i === n) dot.classList.add('current');
+  }
+  currentStep = n;
+  document.getElementById('apply').scrollIntoView({behavior:'smooth'});
+}
+
+function nextStep(n) { if (validateStep(currentStep)) showStep(n); }
+function prevStep(n) { showStep(n); }
+
+function validateStep(step) {
+  if (step === 1) {
+    const name = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if (!name || !email || !phone) {
+      alert(currentLang==='ms' ? 'Sila isi semua medan yang diperlukan.' : 'Please fill in all required fields.');
+      return false;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert(currentLang==='ms' ? 'Sila masukkan alamat emel yang sah.' : 'Please enter a valid email address.');
+      return false;
+    }
+  }
+  if (step === 2) {
+    const groups = ['engRating','msRating','scenario1','scenario2'];
+    for (const g of groups) {
+      const selected = document.querySelector(`input[name="${g}"]:checked`);
+      if (!selected) {
+        alert(currentLang==='ms' ? 'Sila jawab semua soalan.' : 'Please answer all questions.');
+        return false;
+      }
+    }
+  }
+  if (step === 3) {
+    const groups = ['bookingSys','billingSys','excelSkill','wordSkill'];
+    for (const g of groups) {
+      const selected = document.querySelector(`input[name="${g}"]:checked`);
+      if (!selected) {
+        alert(currentLang==='ms' ? 'Sila jawab semua soalan.' : 'Please answer all questions.');
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+/* ── Submit & Score ── */
+function submitAssessment() {
+  if (!validateStep(3)) return;
+
+  const motivation = document.getElementById('motivation').value.trim();
+  if (!motivation) {
+    alert(currentLang==='ms' ? 'Sila terangkan mengapa anda ingin bekerja dalam penjagaan pesakit.' : 'Please explain why you want to work in patient care.');
+    return;
+  }
+
+  // Collect scores
+  const sections = {
+    language: { label: {en:'Language Proficiency', ms:'Penguasaan Bahasa'}, scores: [] },
+    compassion: { label: {en:'Compassion & Empathy', ms:'Nilai Penyayang & Empati'}, scores: [] },
+    systems: { label: {en:'System & Tech Skills', ms:'Kemahiran Sistem & Teknologi'}, scores: [] }
+  };
+
+  // Language scores
+  ['engRating','msRating'].forEach(name => {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    if (el) sections.language.scores.push(parseInt(el.dataset.score));
+  });
+
+  // Compassion scores
+  ['scenario1','scenario2'].forEach(name => {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    if (el) sections.compassion.scores.push(parseInt(el.dataset.score));
+  });
+
+  // System scores
+  ['bookingSys','billingSys','excelSkill','wordSkill'].forEach(name => {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    if (el) sections.systems.scores.push(parseInt(el.dataset.score));
+  });
+
+  // Calculate
+  const langScore = avg(sections.language.scores) * 20;
+  const compScore = avg(sections.compassion.scores) * 20;
+  const sysScore = avg(sections.systems.scores) * 20;
+  const overall = Math.round((langScore + compScore + sysScore) / 3);
+
+  // Thresholds
+  const pass = overall >= 60 && langScore >= 50 && compScore >= 50 && sysScore >= 40;
+
+  sections.language.pct = Math.round(langScore);
+  sections.compassion.pct = Math.round(compScore);
+  sections.systems.pct = Math.round(sysScore);
+
+  showResults(overall, sections, pass);
+}
+
+function avg(arr) { return arr.reduce((a,b) => a+b, 0) / arr.length; }
+
+function showResults(overall, sections, pass) {
+  const div = document.getElementById('results');
+  div.className = 'results show';
+
+  const icon = pass ? '✅' : '⚠️';
+  const verdictEn = pass ? 'Congratulations! You meet our baseline criteria for the Patient Care role.' : 'Thank you for your application. Some areas may need further development to meet our baseline criteria.';
+  const verdictMs = pass ? 'Tahniah! Anda memenuhi kriteria asas kami untuk peranan Penjagaan Pesakit.' : 'Terima kasih atas permohonan anda. Beberapa bidang mungkin memerlukan pembangunan lanjut untuk memenuhi kriteria asas kami.';
+
+  div.innerHTML = `
+    <div style="margin-top:2rem;">
+      <div class="result-card ${pass?'pass':'fail'}">
+        <div class="result-icon">${icon}</div>
+        <h2 style="font-size:1.4rem;margin:0.5rem 0;">${currentLang==='ms' ? 'Skor Keseluruhan' : 'Overall Score'}: ${overall}%</h2>
+        <p style="color:#6c757d;" data-en="${verdictEn}" data-ms="${verdictMs}">${currentLang==='ms'?verdictMs:verdictEn}</p>
+      </div>
+
+      <div class="score-grid">
+        ${Object.entries(sections).map(([key,sec]) => `
+          <div class="result-card">
+            <h4>${sec.label[currentLang] || sec.label.en}</h4>
+            <h3 style="font-size:1.8rem;margin:0.3rem 0;">${sec.pct}%</h3>
+            <div class="score-bar"><div class="score-fill ${sec.pct>=60?'score-pass':'score-fail'}" style="width:${sec.pct}%"></div></div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="result-card" style="text-align:left;margin-top:1.5rem;">
+        <h4 style="margin-bottom:0.75rem;" data-en="Detailed Breakdown" data-ms="Pecahan Terperinci">${currentLang==='ms'?'Pecahan Terperinci':'Detailed Breakdown'}</h4>
+        <p style="font-size:0.9rem;color:#6c757d;" data-en="Language Proficiency assesses your English and Malay fluency. Compassion & Empathy evaluates patient-care scenario responses. System & Tech Skills cover appointment booking, billing, Excel, and Word proficiency."
+           data-ms="Penguasaan Bahasa menilai kefasihan Bahasa Inggeris dan Melayu anda. Nilai Penyayang & Empati menilai respons senario penjagaan pesakit. Kemahiran Sistem & Teknologi merangkumi tempahan janji temu, pengebilan, Excel, dan Word.">
+          ${currentLang==='ms'?'Penguasaan Bahasa menilai kefasihan Bahasa Inggeris dan Melayu anda. Nilai Penyayang & Empati menilai respons senario penjagaan pesakit. Kemahiran Sistem & Teknologi merangkumi tempahan janji temu, pengebilan, Excel, dan Word.':'Language Proficiency assesses your English and Malay fluency. Compassion & Empathy evaluates patient-care scenario responses. System & Tech Skills cover appointment booking, billing, Excel, and Word proficiency.'}
+        </p>
+      </div>
+
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="btn btn-outline" onclick="resetForm()" data-en="Retake Assessment" data-ms="Ambil Semula Penilaian">${currentLang==='ms'?'Ambil Semula Penilaian':'Retake Assessment'}</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+
+function resetForm() {
+  document.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea').forEach(el => el.value = '');
+  document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+  document.querySelectorAll('.radio-item').forEach(el => el.classList.remove('selected'));
+  document.getElementById('experience').selectedIndex = 0;
+  document.getElementById('results').classList.remove('show');
+  showStep(1);
+  document.getElementById('apply').scrollIntoView({behavior:'smooth'});
+}
+
+// Initialize
+buildRadios();
+</script>
+</body>
+</html>
